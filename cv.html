@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouhib Benzina — CV</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111'%3E%3C/text%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23000' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 12px/1.7 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color: #1f2937; background: #f8fafc; }
+    .container { width: min(960px, 92vw); margin: 0 auto; padding: 1.5rem; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .contact { text-align: right; }
+    .contact a { display: block; color: #0f766e; text-decoration: none; }
+    .actions { margin: 0 0 1rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn { border: 1px solid #cbd5e1; background: white; padding: .4rem .6rem; border-radius: 999px; text-decoration: none; color: #111827; font-size: .9rem; }
+    .section { margin-bottom: 1rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; color: #111827; border-bottom: 1px solid #e2e8f0; padding-bottom: .25rem; }
+    h3 { margin: .25rem 0; font-size: 1rem; }
+    .muted { color: #475569; margin: 0 0 .25rem; }
+    ul { margin: 0 0 .5rem 1.2rem; padding: 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+    .chip-list li { border: 1px solid #cbd5e1; padding: .15rem .45rem; border-radius: 999px; background: white; font-size: .9rem; }
+    .projects { display: flex; flex-direction: column; gap: .6rem; }
+    .proj { border: 1px solid #e2e8f0; border-radius: 10px; padding: .6rem .7rem; background: white; }
+    .proj-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+    .proj h3 { margin: 0; }
+    .links { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .links a { color: #0369a1; text-decoration: none; font-size: .9rem; }
+    .languages { display: flex; gap: 1rem; flex-wrap: wrap; color: #475569; }
+    footer { margin-top: 1rem; color: #475569; }
+
+    @media print {
+      body { background: white; }
+      .container { padding: 1rem; }
+      .actions { display: none !important; }
+      a[href^="https"]::after, a[href^="mailto"]::after { content: ""; }
+      .proj { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+      <a class="btn" href="index.html">Back to Portfolio</a>
+      <a class="btn" href="https://github.com/mouhibbenzina/mouhibbenzina.github.io" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+
+    <header>
+      <div>
+        <h1>Mouhib Benzina</h1>
+        <p class="muted">Full-Stack Developer · Computer Science Student — ISET de Zaghouan, Tunisia</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:mouhibbenzina13@gmail.com">mouhibbenzina13@gmail.com</a>
+        <a href="https://github.com/mouhibbenzina" target="_blank" rel="noopener">github.com/mouhibbenzina</a>
+        <a href="https://www.linkedin.com/in/mouhib-benzina-5b8700402" target="_blank" rel="noopener">linkedin.com/in/mouhib-benzina-5b8700402</a>
+        <span class="muted">Zaghouan, Tunisia</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Summary</h2>
+      <p>Computer Science student at ISET de Zaghouan building and shipping real web, mobile and AI-powered applications from idea to production. Experienced in React, Node.js/Express, PHP/Symfony, Python and cloud deployment (Vercel/Render). Open to internships, apprenticeships and remote freelance work.</p>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div>
+          <h3>Languages &amp; Frontend</h3>
+          <ul class="chip-list"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>HTML/CSS</li><li>React</li><li>React Native</li><li>Tailwind</li><li>Leaflet</li><li>Vite</li></ul>
+        </div>
+        <div>
+          <h3>Backend, Data &amp; DevOps</h3>
+          <ul class="chip-list"><li>Node.js</li><li>Express</li><li>Symfony</li><li>REST APIs</li><li>JWT Auth</li><li>SQLite</li><li>MongoDB</li><li>Docker</li><li>Git</li><li>Vercel/Render</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Selected Projects</h2>
+      <div class="projects">
+        <div class="proj">
+          <div class="proj-head">
+            <h3>CleanTun (Live)</h3>
+            <span class="muted">React · Leaflet · Express · SQLite</span>
+          </div>
+          <p class="muted">Citizen waste-reporting platform for Tunisia — photo + GPS, interactive map, status tracking, leaderboard and admin dashboard.</p>
+          <div class="links">
+            <a href="https://cleantun.vercel.app">cleantun.vercel.app</a>
+            <a href="https://github.com/mouhibbenzina/cleantun">github.com/mouhibbenzina/cleantun</a>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <h3>NexaQuiz / ZribaIQ (Live)</h3>
+            <span class="muted">Symfony 6.4 · PHP · Claude AI</span>
+          </div>
+          <p class="muted">AI-powered quiz generator that creates fresh questions on any topic.</p>
+          <div class="links">
+            <a href="https://zribaiq.onrender.com">zribaiq.onrender.com</a>
+            <a href="https://github.com/mouhibbenzina/ZribaIQ">github.com/mouhibbenzina/ZribaIQ</a>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <h3>Hawma</h3>
+            <span class="muted">React · Express · MongoDB · Docker</span>
+          </div>
+          <p class="muted">Bilingual community platform to report and follow neighbourhood issues across Tunisia's 24 governorates.</p>
+          <div class="links">
+            <a href="https://github.com/mouhibbenzina/hawma">github.com/mouhibbenzina/hawma</a>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <h3>TounsiData</h3>
+            <span class="muted">Python · CLI · CKAN API</span>
+          </div>
+          <p class="muted">Lightweight CLI to explore Tunisia's national open-data catalog (no external dependencies).</p>
+          <div class="links">
+            <a href="https://github.com/mouhibbenzina/tounsidata">github.com/mouhibbenzina/tounsidata</a>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <h3>Club Africain App</h3>
+            <span class="muted">React Native (Expo) · TypeScript</span>
+          </div>
+          <p class="muted">Mobile app for Club Africain (CATV) supporters — React Native mobile experience.</p>
+          <div class="links">
+            <a href="https://github.com/mouhibbenzina/club-africain-app">github.com/mouhibbenzina/club-africain-app</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Education</h2>
+      <h3>Computer Science — ISET de Zaghouan</h3>
+      <p class="muted">Full-time · Sep 2024 – Present · Zaghouan, Tunisia</p>
+      <ul>
+        <li>Web Development, Innovation &amp; Concept Design</li>
+        <li>Preparing for PFE (Final Year Project) next year</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Languages</h2>
+      <div class="languages">
+        <span>English — Professional</span>
+        <span>French — Professional</span>
+        <span>Arabic — Native</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>Portfolio: <a href="https://mouhibbenzina.github.io">mouhibbenzina.github.io</a> · GitHub: <a href="https://github.com/mouhibbenzina">@mouhibbenzina</a> · LinkedIn: <a href="https://www.linkedin.com/in/mouhib-benzina-5b8700402">mouhib-benzina-5b8700402</a></p>
+    </footer>
+  </div>
+</body>
+</html>
