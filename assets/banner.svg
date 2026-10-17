@@ -1,0 +1,36 @@
+<svg width="1584" height="396" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="10%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#38bdf833"/>
+      <stop offset="100%" stop-color="#38bdf800"/>
+    </radialGradient>
+  </defs>
+  <rect width="1584" height="396" fill="url(#bg)"/>
+  <rect width="1584" height="396" fill="url(#glow)"/>
+  <rect x="48" y="48" width="1488" height="300" rx="28" fill="#ffffff08" stroke="#38bdf855" stroke-width="2"/>
+  <g transform="translate(96, 120)">
+    <text x="0" y="0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#e5e7eb">
+      Mouhib Benzina
+    </text>
+    <text x="0" y="78" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="36" font-weight="600" fill="url(#accent)">
+      Full-Stack Developer &amp; CS Student at ISET de Zaghouan
+    </text>
+    <text x="0" y="140" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="24" fill="#94a3b8">
+      CleanTun (cleantun.vercel.app) · NexaQuiz (zribaiq.onrender.com) · github.com/mouhibbenzina
+    </text>
+  </g>
+  <g transform="translate(1300, 280)">
+    <rect x="0" y="0" width="180" height="44" rx="999" fill="#38bdf8" opacity=".16"/>
+    <text x="90" y="30" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="#e5e7eb" text-anchor="middle">
+      Open to Work
+    </text>
+  </g>
+</svg>

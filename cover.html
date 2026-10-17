@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouhib Benzina — LinkedIn Cover</title>
+  <meta property="og:title" content="Mouhib Benzina — LinkedIn Cover Banner" />
+  <meta property="og:description" content="Full-Stack Developer & CS Student at ISET de Zaghouan — open to work" />
+  <meta property="og:image" content="https://mouhibbenzina.github.io/assets/banner.svg" />
+  <meta name="description" content="LinkedIn cover banner for Mouhib Benzina — Full-Stack Developer, CS Student at ISET de Zaghouan, Tunisia." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .cover-wrap { display: flex; flex-direction: column; gap: 1rem; align-items: center; padding: clamp(2rem, 6vw, 4rem) 0; }
+    .cover-img { width: min(1584px, 95vw); height: auto; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .cover-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Mouhib Benzina</a>
+      <nav class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="cv.html">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cover-wrap">
+      <h1>LinkedIn Cover Banner</h1>
+      <p class="muted">Click "Download PNG" to save it for your LinkedIn cover (1584 × 396 recommended).</p>
+      <img id="banner" src="assets/banner.svg" alt="Mouhib Benzina LinkedIn cover banner" class="cover-img" />
+
+      <div class="cover-actions">
+        <button id="dl" class="btn btn-primary">Download PNG</button>
+        <a class="btn btn-ghost" href="assets/banner.svg" download="mouhib-benzina-linkedin-cover.svg">Download SVG</a>
+        <a class="btn btn-ghost" href="index.html">Back to Portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>&copy; <span id="y"></span> Mouhib Benzina</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    async function svgToPng(svgUrl, width) {
+      const svgText = await (await fetch(svgUrl)).text();
+      const img = new Image();
+      const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      return new Promise((resolve, reject) => {
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = Math.round(width * 396 / 1584);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(b => b ? resolve(b) : reject(new Error('blob')));
+        };
+        img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
+        img.src = url;
+      });
+    }
+    document.getElementById('dl').onclick = async () => {
+      try {
+        const blob = await svgToPng('assets/banner.svg', 1584);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mouhib-benzina-linkedin-cover.png';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (e) { alert('Could not convert SVG to PNG. Try downloading SVG.'); }
+    };
+  </script>
+</body>
+</html>
