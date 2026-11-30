@@ -141,7 +141,7 @@
       </div>
 
       <h3 class="subhead">More projects</h3>
-      <div class="grid">
+      <div class="grid" id="curated-grid">
         <article class="card">
           <h4>ClickTN</h4>
           <p>Native .NET MAUI Android e-commerce app for Tunisia — FR/EN catalog, cart, sandbox checkout, private orders, admin dashboard and Firebase sync.</p>
@@ -220,8 +220,11 @@
           </div>
         </article>
       </div>
-    </section>
 
+      <h3 class="subhead">More from GitHub (auto-synced)</h3>
+      <div class="grid" id="github-grid"></div>
+      <p id="github-note" class="muted" style="margin-top:1rem;font-size:.85rem;"></p>
+    </section>
     <section id="education" class="section container">
       <h2>Education &amp; Experience</h2>
       <div class="timeline">
@@ -262,5 +265,42 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+<script>
+(function () {
+  var USER = "mouhibbenzina";
+  var CURATED = new Set(["clicktn","cleantun","hawma","tounsidata","club-africain-app","ZribaIQ","codereview-frontend","codereview-backend","islam-guide","islam-guide-frontend","app_orders","gestion_des_clubs","iset-restaurant","Frontend-resto"]);
+  var EXCLUDE = new Set(["mouhibbenzina","portfolio","mouhibbenzina.github.io"]);
+  var grid = document.getElementById("github-grid");
+  var note = document.getElementById("github-note");
+  if (!grid) return;
+  fetch("https://api.github.com/users/" + USER + "/repos?per_page=100&sort=pushed", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (repos) {
+      var extra = (repos || []).filter(function (r) {
+        return !r.fork && !r.archived && !EXCLUDE.has(r.name) && !CURATED.has(r.name);
+      });
+      if (!extra.length) { if (note) note.textContent = "All repositories are shown above."; return; }
+      extra.forEach(function (r) {
+        var card = document.createElement("article");
+        card.className = "card";
+        var h = document.createElement("h4"); h.textContent = r.name; card.appendChild(h);
+        var p = document.createElement("p"); p.textContent = r.description || "No description yet."; card.appendChild(p);
+        if (r.language) {
+          var ul = document.createElement("ul"); ul.className = "chips small";
+          var li = document.createElement("li"); li.textContent = r.language; ul.appendChild(li);
+          card.appendChild(ul);
+        }
+        var links = document.createElement("div"); links.className = "card-links";
+        var code = document.createElement("a"); code.href = r.html_url; code.target = "_blank"; code.rel = "noopener"; code.textContent = "Code \u2192"; links.appendChild(code);
+        if (r.homepage) {
+          var demo = document.createElement("a"); demo.href = r.homepage; demo.target = "_blank"; demo.rel = "noopener"; demo.textContent = "Live demo \u2192"; links.appendChild(demo);
+        }
+        card.appendChild(links);
+        grid.appendChild(card);
+      });
+      if (note) note.textContent = extra.length + " additional repos synced from GitHub.";
+    })
+    .catch(function () { if (note) note.textContent = "Could not load additional repos."; });
+})();
+</script></body>
 </html>
